@@ -20,9 +20,12 @@ Usage:
   paper_order.py cancel ORDER_ID
 """
 import argparse
+import asyncio
 import sys
 
-from ib_insync import IB, LimitOrder, MarketOrder, Stock
+# eventkit grabs the current loop at import time; Python 3.14 no longer creates one implicitly
+asyncio.set_event_loop(asyncio.new_event_loop())
+from ib_insync import IB, LimitOrder, MarketOrder, Stock  # noqa: E402
 
 HOST = '127.0.0.1'
 PAPER_PORT = 4002
